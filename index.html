@@ -1,13 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pages & Co. | Independent Bookshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+
+
+  <header class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">P</div>
+        Pages & Co.
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="books.html">Shop All</a>
+        <a href="books.html?genre=Fiction">Fiction</a>
+        <a href="books.html?genre=Mystery">Mystery</a>
+        <a href="books.html?genre=Children">Children</a>
+        <a href="books.html?genre=Poetry">Poetry</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-muted)"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Search titles, authors...">
+        </div>
+        <button class="btn-signin" onclick="document.getElementById('loginModal').showModal()">Sign in</button>
+        <a href="bag.html" class="btn-bag">
+          Bag <span class="bag-count" id="nav-cart-count">0</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
     
-    <script src="main.js"></script>
+
+    <section class="hero-carousel">
+      <div class="carousel-inner" id="hero-carousel-inner">
+
+      </div>
+      <button class="carousel-nav prev" id="carousel-prev" aria-label="Previous slide">‹</button>
+      <button class="carousel-nav next" id="carousel-next" aria-label="Next slide">›</button>
+      <div class="carousel-indicators" id="carousel-indicators">
+
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">FIND YOUR SHELF</span>
+        <h2 class="section-title">Browse by genre</h2>
+      </div>
+      <div class="genre-grid">
+        <a href="books.html?genre=Fiction" class="genre-card" style="background: linear-gradient(135deg, #a67254, #734a34)">
+          <h3>Fiction</h3>
+          <span id="count-Fiction">0 titles</span>
+        </a>
+        <a href="books.html?genre=Mystery" class="genre-card" style="background: linear-gradient(135deg, #6b82b3, #43557a)">
+          <h3>Mystery</h3>
+          <span id="count-Mystery">0 titles</span>
+        </a>
+        <a href="books.html?genre=Sci-Fi" class="genre-card" style="background: linear-gradient(135deg, #5b9299, #3d6469)">
+          <h3>Sci-Fi</h3>
+          <span id="count-Sci-Fi">0 titles</span>
+        </a>
+        <a href="books.html?genre=Poetry" class="genre-card" style="background: linear-gradient(135deg, #a66a89, #70455c)">
+          <h3>Poetry</h3>
+          <span id="count-Poetry">0 titles</span>
+        </a>
+        <a href="books.html?genre=Children" class="genre-card" style="background: linear-gradient(135deg, #d4a75e, #99743c)">
+          <h3>Children</h3>
+          <span id="count-Children">0 titles</span>
+        </a>
+        <a href="books.html?genre=Non-fiction" class="genre-card" style="background: linear-gradient(135deg, #85729e, #554866)">
+          <h3>Non-fiction</h3>
+          <span id="count-Non-fiction">0 titles</span>
+        </a>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="section-header space-between">
+        <div>
+          <span class="section-label">EDITOR'S PICKS</span>
+          <h2 class="section-title">Featured this month</h2>
+        </div>
+        <a href="books.html" class="view-all">View all &rarr;</a>
+      </div>
+      <div class="book-grid-5" id="featured-grid">
+      </div>
+    </section>
+
+
+    <section class="promo-banner">
+      <div class="promo-content">
+        <span class="promo-label">THE READING ROOM</span>
+        <h2 class="promo-title">Free shipping on<br>every order over $35</h2>
+        <p class="promo-desc">Plus 15% off your first month and a weekly recommendation picked just for you.</p>
+      </div>
+      <button class="promo-btn">Join free</button>
+    </section>
+
+
+    <section class="section">
+      <div class="section-header space-between">
+        <div>
+          <span class="section-label">MOST LOVED</span>
+          <h2 class="section-title">Bestsellers</h2>
+        </div>
+        <a href="books.html" class="view-all">View all &rarr;</a>
+      </div>
+      <div class="book-grid-4" id="bestsellers-grid">
+
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="section-header space-between">
+        <div>
+          <span class="section-label">HOT OFF THE PRESS</span>
+          <h2 class="section-title">New arrivals</h2>
+        </div>
+        <a href="books.html" class="view-all">View all &rarr;</a>
+      </div>
+      <div class="book-grid-4" id="new-grid">
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="color: white">
+          <div class="logo-icon" style="color: var(--color-dark); background-color: var(--color-gold);">P</div>
+          Pages & Co.
+        </div>
+        <p style="font-size: 0.875rem; color: #a09d98; margin-top: var(--space-4); max-width: 200px;">
+          An independent bookshop for readers who like to take their time. Open since 1998.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X">X</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New arrivals</a></li>
+          <li><a href="#">Bestsellers</a></li>
+          <li><a href="#">Fiction</a></li>
+          <li><a href="#">Children</a></li>
+          <li><a href="#">Gift cards</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Visit the shop</a></li>
+          <li><a href="#">Journal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>The Reading Room</h4>
+        <p style="font-size: 0.875rem; color: #a09d98; margin-bottom: var(--space-2);">One handpicked recommendation in your inbox each week.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Pages & Co. &middot; Privacy &middot; Terms</span>
+      <span>Free shipping on orders over $35</span>
+    </div>
+  </footer>
+
+
+  <dialog id="loginModal" closedby="any">
+    <div class="modal-header">
+      <div class="modal-logo">P</div>
+      <button class="btn-close" onclick="document.getElementById('loginModal').close()" aria-label="Close modal">×</button>
+    </div>
+    <h2 class="modal-title">Welcome back</h2>
+    <p class="modal-desc">Sign in to access your bag, orders and wishlist.</p>
+    
+    <form method="dialog" onsubmit="event.preventDefault(); document.getElementById('loginModal').close();">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary">Sign in</button>
+    </form>
+    
+    <div class="modal-footer">
+      New here? <a href="#">Create an account</a>
+    </div>
+  </dialog>
+
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/carousel.js"></script>
 </body>
 </html>

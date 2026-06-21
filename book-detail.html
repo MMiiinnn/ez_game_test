@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Detail - Pages & Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+
+
+  <header class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">P</div>
+        Pages & Co.
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="books.html">Shop All</a>
+        <a href="books.html?genre=Fiction">Fiction</a>
+        <a href="books.html?genre=Mystery">Mystery</a>
+        <a href="books.html?genre=Children">Children</a>
+        <a href="books.html?genre=Poetry">Poetry</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-muted)"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Search titles, authors...">
+        </div>
+        <button class="btn-signin" onclick="document.getElementById('loginModal').showModal()">Sign in</button>
+        <a href="bag.html" class="btn-bag">
+          Bag <span class="bag-count" id="nav-cart-count">0</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <div class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Home</a> / <a href="books.html">Books</a> / <span id="bc-title">Loading...</span>
+    </div>
+
+    <div class="book-detail-wrapper" id="detail-container">
+
+      <div class="loading-state">Loading book details...</div>
+    </div>
+
+
+    <section class="section related-section">
+      <div class="section-header">
+        <h2 class="section-title">You may also like</h2>
+      </div>
+      <div class="book-grid-5" id="related-grid">
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="color: white">
+          <div class="logo-icon" style="color: var(--color-dark); background-color: var(--color-gold);">P</div>
+          Pages & Co.
+        </div>
+        <p style="font-size: 0.875rem; color: #a09d98; margin-top: var(--space-4); max-width: 200px;">
+          An independent bookshop for readers who like to take their time. Open since 1998.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X">X</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New arrivals</a></li>
+          <li><a href="#">Bestsellers</a></li>
+          <li><a href="#">Fiction</a></li>
+          <li><a href="#">Children</a></li>
+          <li><a href="#">Gift cards</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Visit the shop</a></li>
+          <li><a href="#">Journal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>The Reading Room</h4>
+        <p style="font-size: 0.875rem; color: #a09d98; margin-bottom: var(--space-2);">One handpicked recommendation in your inbox each week.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Pages & Co. &middot; Privacy &middot; Terms</span>
+      <span>Free shipping on orders over $35</span>
+    </div>
+  </footer>
+
+
+  <dialog id="loginModal" closedby="any">
+
+    <div class="modal-header">
+      <div class="modal-logo">P</div>
+      <button class="btn-close" onclick="document.getElementById('loginModal').close()" aria-label="Close modal">×</button>
+    </div>
+    <h2 class="modal-title">Welcome back</h2>
+    <p class="modal-desc">Sign in to access your bag, orders and wishlist.</p>
+    
+    <form method="dialog" onsubmit="event.preventDefault(); document.getElementById('loginModal').close();">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary">Sign in</button>
+    </form>
+    
+    <div class="modal-footer">
+      New here? <a href="#">Create an account</a>
+    </div>
+  </dialog>
+
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Detail page specific logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const bookId = urlParams.get('id') || '1'; // Default to 1 if no ID
+      
+      const book = api.getBookById(bookId);
+      if (!book) {
+        document.getElementById('detail-container').innerHTML = '<p>Book not found.</p>';
+        return;
+      }
+
+      // Update Breadcrumb
+      document.getElementById('bc-title').textContent = book.title;
+      document.title = `${book.title} - Pages & Co.`;
+
+      // Render book details
+      const detailHtml = `
+        <div class="book-hero">
+          <div class="book-cover-large" style="background-color: ${book.coverColor}">
+            <div class="book-cover-title-large">${book.title}</div>
+            <div class="book-cover-author-large">${book.author}</div>
+          </div>
+          
+          <div class="book-info-large">
+            <span class="genre-badge">${book.genre}</span>
+            <h1 class="book-title-large">${book.title}</h1>
+            <p class="book-author-large">by ${book.author}</p>
+            
+            <div class="book-meta-inline">
+              <span class="rating">★ ${book.rating}</span>
+              <span class="dot">&middot;</span>
+              <span>${book.pages} pages</span>
+              <span class="dot">&middot;</span>
+              <span>${book.year}</span>
+            </div>
+
+            <div class="book-pricing">
+              <span class="price-current">$${book.price.toFixed(2)}</span>
+              ${book.originalPrice ? `<span class="price-original">$${book.originalPrice.toFixed(2)}</span>` : ''}
+            </div>
+
+            <p class="book-synopsis">${book.description}</p>
+
+            <div class="action-buttons">
+              <button class="btn-add-to-bag" onclick="window.cart.addToCart('${book.id}')">
+                Add to bag — $${book.price.toFixed(2)}
+              </button>
+              <button class="btn-wishlist">♡ Wishlist</button>
+            </div>
+
+            <div class="book-metadata-grid">
+              <div class="meta-item">
+                <span class="meta-label">FORMAT</span>
+                <span class="meta-value">Paperback</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">PAGES</span>
+                <span class="meta-value">${book.pages}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">PUBLISHED</span>
+                <span class="meta-value">${book.year}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">PUBLISHER</span>
+                <span class="meta-value">${book.publisher}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">LANGUAGE</span>
+                <span class="meta-value">${book.language}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">ISBN</span>
+                <span class="meta-value">${book.isbn}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('detail-container').innerHTML = detailHtml;
+
+      // Render related books (same genre, exclude current)
+      const relatedBooks = api.getBooksByGenre(book.genre)
+        .filter(b => b.id !== book.id)
+        .slice(0, 2);
+      
+      const relatedGrid = document.getElementById('related-grid');
+      if (relatedBooks.length > 0) {
+        relatedGrid.innerHTML = relatedBooks.map(b => window.createBookCard(b)).join('');
+      } else {
+        // Fallback if no related in genre
+        const backupBooks = api.getAllBooks().filter(b => b.id !== book.id).slice(0, 2);
+        relatedGrid.innerHTML = backupBooks.map(b => window.createBookCard(b)).join('');
+      }
+    });
+  </script>
+</body>
+</html>
